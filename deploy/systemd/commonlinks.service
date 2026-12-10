@@ -1,0 +1,60 @@
+# systemd unit for the CommonLinks backend (FastAPI on uvicorn).
+# Installed by deploy/install.sh to /etc/systemd/system/commonlinks.service
+# (overwritten on every update). Local overrides: systemctl edit commonlinks
+#
+# Documentation: docs/installation.md
+
+[Unit]
+Description=CommonLinks backend (FastAPI/uvicorn)
+Documentation=file:///opt/commonlinks/current/docs/installation.md
+After=network.target
+
+[Service]
+Type=exec
+User=commonlinks
+Group=commonlinks
+WorkingDirectory=/opt/commonlinks/current
+EnvironmentFile=/etc/commonlinks/commonlinks.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+
+# Exactly ONE worker: the write lock for links.json only works within one process.
+# Only reachable from localhost; nginx is the public entry point.
+# The access log is written by nginx, so uvicorn's own is switched off.
+ExecStart=/opt/commonlinks/current/venv/bin/python -m uvicorn backend.main:create_app \
+    --factory \
+    --host 127.0.0.1 --port 8000 \
+    --workers 1 \
+    --proxy-headers --forwarded-allow-ips 127.0.0.1 \
+    --no-access-log --no-server-header
+
+Restart=on-failure
+RestartSec=5
+
+# --- Hardening (check with: systemd-analyze security commonlinks) ----------
+# Read-only file system, except for the data directory.
+ProtectSystem=strict
+ReadWritePaths=/srv/commonlinks
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+UMask=0027
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+#
+# Runs the CommonLinks admin CLI with the production configuration,
+# as the service user (so that file ownership in /srv/commonlinks stays correct).
+#
+# Installed by deploy/install.sh to /usr/local/bin/commonlinks-cli
+#
+#   sudo commonlinks-cli create-admin --username alice
+#   sudo commonlinks-cli set-password --username alice
+#   sudo commonlinks-cli list-admins
+#   sudo commonlinks-cli delete-admin --username alice
+
+set -euo pipefail
+
+readonly ENV_FILE=/etc/commonlinks/commonlinks.env
+readonly APP_DIR=/opt/commonlinks/current
+
+if [[ $EUID -ne 0 ]]; then
+  echo "Fehler: bitte mit sudo ausführen" >&2
+  exit 1
+fi
+
+# Export all settings from the env file (same file systemd uses).
+set -a
+# shellcheck source=/dev/null
+source "$ENV_FILE"
+set +a
+
+cd "$APP_DIR"
+exec runuser -u commonlinks -- "$APP_DIR/venv/bin/python" -m backend.cli "$@"

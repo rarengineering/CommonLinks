@@ -1,0 +1,133 @@
+:root {
+  --color-bg: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-border: #dde2e8;
+  --color-text: #1d2733;
+  --color-text-muted: #5c6b7a;
+  --color-accent: #1f6feb;
+  --color-accent-soft: #e6effd;
+  --color-danger: #c62828;
+  --color-status-online: #2e9d5a;
+  --color-status-offline: #d93f3f;
+  --color-status-checking: #d9a32b;
+  --color-status-unknown: #9aa5b1;
+  --radius: 0.6rem;
+  --shadow: 0 4px 14px rgb(0 0 0 / 0.08);
+
+  color-scheme: light dark;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.45;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #12171d;
+    --color-surface: #1b222b;
+    --color-border: #2d3742;
+    --color-text: #e6ebf0;
+    --color-text-muted: #9aa7b4;
+    --color-accent: #5b9cff;
+    --color-accent-soft: #1d2d45;
+    --color-danger: #ff6b6b;
+    --shadow: 0 4px 14px rgb(0 0 0 / 0.4);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+input:not([type='checkbox']):not([type='file']) {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  font: inherit;
+  color: inherit;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) / 1.5);
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.875rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.9rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  text-decoration: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--color-accent);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button--primary {
+  color: #fff;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.button--active {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.button--danger:hover {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.button--small {
+  padding: 0.2rem 0.55rem;
+  font-size: 0.75rem;
+}
+
+.error {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.8rem;
+  color: var(--color-danger);
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+}
+
+.hint {
+  color: var(--color-text-muted);
+}

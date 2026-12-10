@@ -1,0 +1,10 @@
+# Daily backup of /srv/commonlinks (triggered by commonlinks-backup.timer).
+# Installed by deploy/install.sh to /etc/systemd/system/.
+# Documentation: docs/installation.md, section "Backup und Restore"
+
+[Unit]
+Description=CommonLinks backup
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/commonlinks-backup

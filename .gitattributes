@@ -1,0 +1,7 @@
+# Normalize line endings in the repository.
+* text=auto
+
+# Files executed or read on Linux must always have LF endings, even in a
+# Windows checkout (CRLF breaks bash scripts and systemd units).
+*.sh text eol=lf
+deploy/** text eol=lf
